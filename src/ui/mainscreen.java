@@ -9,7 +9,6 @@ package ui;
  * @author Hello
  */
 public class mainscreen {
-    public static void main (String args[]){
-    System.out.println("samerrr");
-    }
+    
 }
+
