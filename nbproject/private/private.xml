@@ -3,24 +3,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/D:/java/racingcar/src/game/player.java</file>
-            <file>file:/D:/java/racingcar/src/game/race.java</file>
-            <file>file:/D:/java/racingcar/src/track/checkpoint.java</file>
-            <file>file:/D:/java/racingcar/src/ui/hud.java</file>
-            <file>file:/D:/java/racingcar/src/vechile/sportscar.java</file>
-            <file>file:/D:/java/racingcar/src/track/boost.java</file>
-            <file>file:/D:/java/racingcar/src/track/obstacle.java</file>
-            <file>file:/D:/java/racingcar/src/track/track.java</file>
-            <file>file:/D:/java/racingcar/src/track/oilspill.java</file>
-            <file>file:/D:/java/racingcar/src/track/objectsintrack.java</file>
-            <file>file:/D:/java/racingcar/src/ui/racescreen.java</file>
-            <file>file:/D:/java/racingcar/src/ui/mainscreen.java</file>
-            <file>file:/D:/java/racingcar/src/ui/winnerscreen.java</file>
-            <file>file:/D:/java/racingcar/src/ui/gamescreen.java</file>
-            <file>file:/D:/java/racingcar/src/ui/selectionscreen.java</file>
-            <file>file:/D:/java/racingcar/src/vechile/truck.java</file>
-            <file>file:/D:/java/racingcar/src/vechile/bike.java</file>
-            <file>file:/D:/java/racingcar/src/vechile/vechile.java</file>
+            <file>file:/C:/Users/hp/Desktop/racing-car-game/src/game/Player.java</file>
+            <file>file:/C:/Users/hp/Desktop/racing-car-game/src/game/Lap.java</file>
+            <file>file:/C:/Users/hp/Desktop/racing-car-game/src/game/Race.java</file>
+            <file>file:/C:/Users/hp/Desktop/racing-car-game/src/game/Settings.java</file>
         </group>
     </open-files>
 </project-private>
