@@ -3,11 +3,20 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package vechile;
+;
 
-/**
- *
- * @author Hello
- */
-public class truck {
-    
+public class truck extends vehicle {
+
+    public truck() {
+
+        super("Truck", 100, 4, 3);
+    }
+
+
+    @Override
+    public void onCollision() {
+
+        reduceSpeed(10);
+    }
+
 }
