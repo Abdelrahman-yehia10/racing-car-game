@@ -23,15 +23,17 @@ public class mainscreen extends Application {
     public static final double MENU_HEIGHT = 620;
     private Stage stage;
     private Runnable onPlay;    
-
+    
     @Override
     public void start(Stage primaryStage) {
         this.stage = primaryStage;
         stage.setTitle("Top-Down Racing");
         stage.setResizable(false);
+        setOnPlay(() -> showScene(new selectionscreen(this).getScene()));   
         showMenu();
         stage.show();
     }
+
     public void setOnPlay(Runnable onPlay) {
         this.onPlay = onPlay;
     }
@@ -45,15 +47,12 @@ public class mainscreen extends Application {
     public Stage getStage() {
         return stage;
     }
+
     public void showMenu() {
         Label title = new Label("TOP-DOWN RACING");
         title.setFont(Font.font("System", FontWeight.BOLD, 56));
         title.setTextFill(Color.WHITE);
         title.setStyle("-fx-effect: dropshadow(gaussian, #e63946, 14, 0.5, 0, 0);");
-
-        Label tagline = new Label("2 player local race  -  fastest over the line wins");
-        tagline.setFont(Font.font("System", 18));
-        tagline.setTextFill(Color.web("#c9d1df"));
 
         Button playButton = menuButton("PLAY");
         playButton.setOnAction(e -> {
@@ -78,7 +77,7 @@ public class mainscreen extends Application {
         Label gap = new Label();
         gap.setMinHeight(25);
 
-        VBox center = new VBox(18, title, tagline, gap, playButton, helpButton, exitButton);
+        VBox center = new VBox(18, title, gap, playButton, helpButton, exitButton);
         center.setAlignment(Pos.CENTER);
 
         VBox root = new VBox(checkeredStrip(), center, checkeredStrip());
@@ -122,7 +121,8 @@ public class mainscreen extends Application {
         help.setHeaderText("Race around the track. First to finish all laps wins!");
         help.setContentText(
                 "Player 1:  W = accelerate,  S = brake,  A / D = steer\n"
-              + "Player 2:  Up = accelerate,  Down = brake,  Left / Right = steer\n\n");
+              + "Player 2:  Up = accelerate,  Down = brake,  Left / Right = steer\n\n"
+              + "Pass the checkpoints in order to count a lap.\n");
         help.showAndWait();
     }
 
