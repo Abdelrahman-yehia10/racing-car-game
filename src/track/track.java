@@ -1,84 +1,117 @@
 package track;
-import game.player;
+
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import vechile.vehicle;
+
 public class track {
-    private String name;
-    private double length;
-    private List<objectsintrack> objects;
-    public track(String name, double length) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Track name cannot be empty");
-        }
-        if (length <= 0) {
-            throw new IllegalArgumentException("Track length must be greater than 0");
-        }
-        this.name = name;
-        this.length = length;
-        this.objects = new ArrayList<>();
+
+    public static final double WIDTH = 1000;
+    public static final double HEIGHT = 700;
+    public static final double BORDER = 20;
+    public static final double GRASS_X = 220;
+    public static final double GRASS_Y = 220;
+    public static final double GRASS_WIDTH = 560;
+    public static final double GRASS_HEIGHT = 260;
+    public static final double START_X = 400;
+    public static final double START_Y = 20;
+    public static final double START_WIDTH = 10;
+    public static final double START_HEIGHT = 200;
+    private static final double GRASS_SPEED = 20;
+
+    private ArrayList<objectsintrack> objects;
+    private ArrayList<checkpoint> checkpoints;
+
+    public track() {
+        objects = new ArrayList<>();
+        objects.add(new obstacle(620, 60, 30, 30));
+        objects.add(new obstacle(860, 380, 30, 30));
+        objects.add(new obstacle(90, 420, 30, 30));
+        objects.add(new boost(540, 150, 40, 30, 60, 2));
+        objects.add(new boost(480, 520, 40, 30, 60, 2));
+        objects.add(new oilspill(560, 600, 50, 40, 1));
+        objects.add(new oilspill(130, 250, 50, 40, 1));
+
+        // in the order the players must pass them
+        checkpoints = new ArrayList<>();
+        checkpoints.add(new checkpoint(780, 250, 220, 20, 1));
+        checkpoints.add(new checkpoint(680, 480, 20, 220, 2));
+        checkpoints.add(new checkpoint(300, 480, 20, 220, 3));
+        checkpoints.add(new checkpoint(0, 340, 220, 20, 4));
     }
-    public String getName() {
-        return name;
+
+    public ArrayList<objectsintrack> getObjects() {
+        return objects;
     }
-    public double getLength() {
-        return length;
+
+    public ArrayList<checkpoint> getCheckpoints() {
+        return checkpoints;
     }
-    public void addObject(objectsintrack object) {
-        if (object == null) {
-            return;
-        }
-        if (object.getPosition() > length) {
-            throw new IllegalArgumentException("Object position is outside the track");
-        }
-        for (objectsintrack existing : objects) {
-            if (existing.getId() == object.getId()) {
-                throw new IllegalArgumentException("An object with id " + object.getId() + " already exists");
-            }
-        }
-        objects.add(object);
+
+    public void placeAtStart(vehicle v, int playerNumber) {
+        v.setPosition(START_X - 30, START_Y + playerNumber * 65);
+        v.setHeading(0);
     }
-    public List<objectsintrack> getObjects() {
-        return Collections.unmodifiableList(objects);
-    }
-    public void checkCollisions(player player) {
-        if (player == null) {
-            return;
-        }
-        int next = nextCheckpointNumber(player);
+
+    public void update(vehicle v, double deltaTime) {
         for (objectsintrack object : objects) {
-            if (object instanceof checkpoint
-                    && ((checkpoint) object).getCheckPointNumber() != next) {
-                continue; // wrong order: ignore this checkpoint for now
-            }
-            object.checkCollision(player);
-        }
-    }
-    public int nextCheckpointNumber(player player) {
-        int next = -1;
-        for (objectsintrack object : objects) {
-            if (object instanceof checkpoint) {
-                checkpoint cp = (checkpoint) object;
-                if (!cp.isPassedBy(player) && (next == -1 || cp.getCheckPointNumber() < next)) {
-                    next = cp.getCheckPointNumber();
-                }
+            if (object.touches(v)) {
+                object.applyEffect(v);
             }
         }
-        return next;
-    }
-    public boolean allCheckpointsPassed(player player) {
-        return nextCheckpointNumber(player) == -1;
-    }
-    public void resetCheckpointsFor(player player) {
-        for (objectsintrack object : objects) {
-            if (object instanceof checkpoint) {
-                ((checkpoint) object).resetFor(player);
-            }
+
+        if (isOnGrass(v) && v.getSpeed() > GRASS_SPEED) {
+            v.brake(deltaTime * 10);
         }
+
+        keepInsideScreen(v);
     }
+
+    public boolean isOnGrass(vehicle v) {
+        double x = v.getX();
+        double y = v.getY();
+
+        boolean outside = x < BORDER || x > WIDTH - BORDER
+                || y < BORDER || y > HEIGHT - BORDER;
+
+        boolean middle = x > GRASS_X && x < GRASS_X + GRASS_WIDTH
+                && y > GRASS_Y && y < GRASS_Y + GRASS_HEIGHT;
+
+        return outside || middle;
+    }
+
+    private void keepInsideScreen(vehicle v) {
+        double x = v.getX();
+        double y = v.getY();
+
+        if (x < 0) {
+            x = 0;
+        }
+        if (x > WIDTH) {
+            x = WIDTH;
+        }
+        if (y < 0) {
+            y = 0;
+        }
+        if (y > HEIGHT) {
+            y = HEIGHT;
+        }
+
+        v.setPosition(x, y);
+    }
+
+    public boolean passedCheckpoint(vehicle v, int index) {
+        return index < checkpoints.size() && checkpoints.get(index).touches(v);
+    }
+
+    public boolean finishedLap(vehicle v, int index) {
+        return index == checkpoints.size()
+                && v.getX() >= START_X && v.getX() <= START_X + START_WIDTH
+                && v.getY() >= 0 && v.getY() <= START_Y + START_HEIGHT;
+    }
+
     public void reset() {
         for (objectsintrack object : objects) {
-            object.reset();
+            object.setActive(true);
         }
     }
 }
