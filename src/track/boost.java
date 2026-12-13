@@ -1,41 +1,28 @@
 package track;
-import game.player;
+
+import vechile.vehicle;
+
 public class boost extends objectsintrack {
+
     private double boostAmount;
-    private int duration;
-    private boolean available;
-    public boost(int id, double position, boolean active, double boostAmount, int duration) {
-        super(id, position, active);
-        if (boostAmount <= 0) {
-            throw new IllegalArgumentException("Boost amount must be greater than 0");
-        }
-        if (duration <= 0) {
-            throw new IllegalArgumentException("Boost duration must be greater than 0");
-        }
+    private double duration;
+
+    public boost(double x, double y, double width, double height, double boostAmount, double duration) {
+        super(x, y, width, height);
         this.boostAmount = boostAmount;
         this.duration = duration;
-        this.available = true;
     }
     public double getBoostAmount() {
         return boostAmount;
     }
-    public int getDuration() {
+
+    public double getDuration() {
         return duration;
     }
-    public boolean isAvailable() {
-        return available;
-    }
+
     @Override
-    protected void onPlayerHit(player player) {
-        if (!available) {
-            return;
-        }
-        player.applyBoost(boostAmount, duration);
-        available = false;
-    }
-    @Override
-    public void reset() {
-        super.reset();
-        available = true;
+    public void applyEffect(vehicle v) {
+        v.applyBoost(boostAmount, duration);
+        setActive(false);
     }
 }

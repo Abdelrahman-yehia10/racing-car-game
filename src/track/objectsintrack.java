@@ -1,57 +1,52 @@
 package track;
-import game.player;
-import java.util.HashSet;
-import java.util.Set;
-public abstract class objectsintrack {
-    private int id;
-    private double position;
-    private boolean active;
-    private Set<player> playersTouching = new HashSet<>();
 
-    public objectsintrack(int id, double position, boolean active) {
-        if (position < 0) {
-            throw new IllegalArgumentException("Position cannot be negative");
-        }
-        this.id = id;
-        this.position = position;
-        this.active = active;
+import vechile.vehicle;
+
+public abstract class objectsintrack {
+
+    private double x;
+    private double y;
+    private double width;
+    private double height;
+    private boolean active;
+
+    public objectsintrack(double x, double y, double width, double height) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
+        this.active = true;
     }
-    public int getId() {
-        return id;
+
+    public double getX() {
+        return x;
     }
-    public double getPosition() {
-        return position;
+
+    public double getY() {
+        return y;
     }
+
+    public double getWidth() {
+        return width;
+    }
+
+    public double getHeight() {
+        return height;
+    }
+
     public boolean isActive() {
         return active;
     }
-    public void setActive(boolean activation) {
-        active = activation;
-    }
-    public boolean collidesWith(player player) {
-        if (player == null || !active) {
-            return false;
-        }
-        return Math.abs(player.getPosition() - position) <= 1.0;
-    }
-    // call every update: returns true only on the update the player first touches this object
-    public final boolean checkCollision(player player) {
-        if (player == null) {
-            return false;
-        }
-        if (!collidesWith(player)) {
-            playersTouching.remove(player);
-            return false;
-        }
-        if (playersTouching.add(player)) {
-            onPlayerHit(player);
-            return true;
-        }
-        return false;
-    }
-    protected abstract void onPlayerHit(player player);
 
-    public void reset() {
-        playersTouching.clear();
+    public void setActive(boolean active) {
+        this.active = active;
     }
+
+    public boolean touches(vehicle v) {
+        return active
+                && v.getX() >= x && v.getX() <= x + width
+                && v.getY() >= y && v.getY() <= y + height;
+    }
+
+    public abstract void applyEffect(vehicle v);
 }

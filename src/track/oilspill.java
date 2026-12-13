@@ -1,32 +1,20 @@
 package track;
-import game.player;
+
+import vechile.vehicle;
+
 public class oilspill extends objectsintrack {
-    private int slipDurationSeconds;
-    private double slipStrength;
-    public oilspill(int id, double position, boolean active, int slipDurationSeconds, double slipStrength) {
-        super(id, position, active);
-        if (slipDurationSeconds <= 0) {
-            throw new IllegalArgumentException("Slip duration must be greater than 0");
-        }
-        if (slipStrength <= 0) {
-            throw new IllegalArgumentException("Slip strength must be greater than 0");
-        }
-        this.slipDurationSeconds = slipDurationSeconds;
-        this.slipStrength = slipStrength;
+
+    private double slipDuration;
+
+    public oilspill(double x, double y, double width, double height, double slipDuration) {
+        super(x, y, width, height);
+        this.slipDuration = slipDuration;
     }
-    public int getSlipDurationSeconds() {
-        return slipDurationSeconds;
-    }
-    public double getSlipStrength() {
-        return slipStrength;
+    public double getSlipDuration() {
+        return slipDuration;
     }
     @Override
-    protected void onPlayerHit(player player) {
-        player.startSlip(slipStrength, slipDurationSeconds);
-    }
-    public void resetPlayerSlip(player player) {
-        if (player != null) {
-            player.stopSlip();
-        }
+    public void applyEffect(vehicle v) {
+        v.loseSteeringControl(slipDuration);
     }
 }
