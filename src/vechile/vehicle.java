@@ -1,4 +1,3 @@
-
 package vechile;
 
 
@@ -169,6 +168,11 @@ public abstract class vehicle {
         return steeringLockTime > 0;
     }
 
+    public boolean isBoosted() {
+
+        return boostTime > 0;
+    }
+
     protected void reduceSpeed(double amount) {
 
         speed = speed - amount;
@@ -207,6 +211,3 @@ public abstract class vehicle {
     public abstract void onCollision();
 
 }
-
-
-

@@ -1,21 +1,24 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package game;
 
-/**
- *
- * @author hp
- */
+import vechile.vehicle;
+
+
 public class Player {
 
     private String name;
-    private String vehicle;
+    private String vehicleName;      
+    private vehicle car;              
+
+    private int lapsCompleted;
+    private int currentCheckpoint;    
+    private double finishTime;        
 
     public Player(String name) {
         this.name = name;
-        this.vehicle = "";
+        this.vehicleName = "";
+        this.lapsCompleted = 0;
+        this.currentCheckpoint = 0;
+        this.finishTime = 0;
     }
 
     public String getName() {
@@ -29,17 +32,56 @@ public class Player {
     }
 
     public String getVehicle() {
-        return vehicle;
+        return vehicleName;
     }
 
     public void setVehicle(String vehicle) {
-        this.vehicle = vehicle;
+        this.vehicleName = vehicle;
     }
 
     public boolean isReady() {
-        if (vehicle.equals("")) {
+        if (vehicleName.equals("")) {
             return false;
         }
         return true;
+    }
+
+    public vehicle getCar() {
+        return car;
+    }
+
+    public void setCar(vehicle car) {
+        this.car = car;
+    }
+
+    public int getLapsCompleted() {
+        return lapsCompleted;
+    }
+
+    public int getCurrentCheckpoint() {
+        return currentCheckpoint;
+    }
+
+    public void advanceCheckpoint() {
+        currentCheckpoint++;
+    }
+
+    public void completeLap() {
+        lapsCompleted++;
+        currentCheckpoint = 0;
+    }
+
+    public double getFinishTime() {
+        return finishTime;
+    }
+
+    public void setFinishTime(double finishTime) {
+        this.finishTime = finishTime;
+    }
+
+    public void resetProgress() {
+        lapsCompleted = 0;
+        currentCheckpoint = 0;
+        finishTime = 0;
     }
 }
