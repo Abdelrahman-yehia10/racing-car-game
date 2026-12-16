@@ -31,7 +31,6 @@ public class track {
         objects.add(new oilspill(560, 600, 50, 40, 1));
         objects.add(new oilspill(130, 250, 50, 40, 1));
 
-        // in the order the players must pass them
         checkpoints = new ArrayList<>();
         checkpoints.add(new checkpoint(780, 250, 220, 20, 1));
         checkpoints.add(new checkpoint(680, 480, 20, 220, 2));
@@ -54,9 +53,7 @@ public class track {
 
     public void update(vehicle v, double deltaTime) {
         for (objectsintrack object : objects) {
-            if (object.touches(v)) {
-                object.applyEffect(v);
-            }
+            object.check(v);
         }
 
         if (isOnGrass(v) && v.getSpeed() > GRASS_SPEED) {

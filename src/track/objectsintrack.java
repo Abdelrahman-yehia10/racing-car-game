@@ -1,6 +1,8 @@
 package track;
 
 import vechile.vehicle;
+import java.util.HashSet;
+import java.util.Set;
 
 public abstract class objectsintrack {
 
@@ -9,6 +11,7 @@ public abstract class objectsintrack {
     private double width;
     private double height;
     private boolean active;
+    private final Set<vehicle> inside = new HashSet<>();
 
     public objectsintrack(double x, double y, double width, double height) {
         this.x = x;
@@ -46,6 +49,16 @@ public abstract class objectsintrack {
         return active
                 && v.getX() >= x && v.getX() <= x + width
                 && v.getY() >= y && v.getY() <= y + height;
+    }
+
+    public void check(vehicle v) {
+        if (touches(v)) {
+            if (inside.add(v)) {
+                applyEffect(v);
+            }
+        } else {
+            inside.remove(v);
+        }
     }
 
     public abstract void applyEffect(vehicle v);

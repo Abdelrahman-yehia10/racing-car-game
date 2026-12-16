@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.GridPane;
@@ -40,6 +41,8 @@ public class selectionscreen {
     private final Scene scene;
     private final ComboBox<String> player1Box = new ComboBox<>();
     private final ComboBox<String> player2Box = new ComboBox<>();
+    private final TextField player1Name = new TextField();
+    private final TextField player2Name = new TextField();
     private final ToggleGroup lapsGroup = new ToggleGroup();
     private final double[] maxStat = new double[3];   
     private startlistener onStart;
@@ -52,8 +55,8 @@ public class selectionscreen {
         title.setStyle("-fx-effect: dropshadow(gaussian, " + RED + ", 14, 0.5, 0, 0);");
 
         HBox cards = new HBox(30,
-                buildCard("PLAYER 1", Color.web("#ff5a67"), player1Box),
-                buildCard("PLAYER 2", Color.web("#4da3ff"), player2Box));
+                buildCard("PLAYER 1", Color.web("#ff5a67"), player1Name, player1Box),
+                buildCard("PLAYER 2", Color.web("#4da3ff"), player2Name, player2Box));
         cards.setAlignment(Pos.CENTER);
 
         HBox lapsRow = buildLapsRow();
@@ -85,6 +88,8 @@ public class selectionscreen {
         int laps = (Integer) lapsGroup.getSelectedToggle().getUserData();
 
         Settings settings = new Settings();
+        settings.setName(1, player1Name.getText().trim());  
+        settings.setName(2, player2Name.getText().trim());
         settings.setVehicle(1, player1Box.getValue());
         settings.setVehicle(2, player2Box.getValue());
         settings.setLapCount(laps);
@@ -103,8 +108,20 @@ public class selectionscreen {
         }
     }
 
-    private VBox buildCard(String titleText, Color accent, ComboBox<String> box) {
+    private VBox buildCard(String titleText, Color accent, TextField nameField, ComboBox<String> box) {
         Label title = label(titleText, 18, true, accent);
+
+        nameField.setPromptText(titleText.substring(0, 1) + titleText.substring(1).toLowerCase() + " - type your name");
+        nameField.setPrefWidth(220);
+        nameField.setFont(Font.font("System", FontWeight.BOLD, 15));
+        nameField.setStyle("-fx-background-color: rgba(255,255,255,0.12); -fx-text-fill: white;"
+                + "-fx-prompt-text-fill: #8f98aa; -fx-background-radius: 8;"
+                + "-fx-border-color: rgba(255,255,255,0.35); -fx-border-radius: 8;");
+        nameField.textProperty().addListener((obs, oldText, newText) -> {
+            if (newText.length() > 12) {            
+                nameField.setText(oldText);
+            }
+        });
 
         box.getItems().addAll(mainscreen.VEHICLE_TYPES);
         box.getSelectionModel().selectFirst();
@@ -139,7 +156,7 @@ public class selectionscreen {
         box.valueProperty().addListener((obs, oldValue, newValue) -> refresh.run());
         refresh.run();
 
-        VBox card = new VBox(14, title, box, vehicleName, grid);
+        VBox card = new VBox(14, title, nameField, box, vehicleName, grid);
         card.setPadding(new Insets(22));
         card.setPrefWidth(390);
         card.setStyle("-fx-background-color: rgba(255,255,255,0.07); -fx-background-radius: 12;"

@@ -4,6 +4,11 @@ package vechile;
 
 public abstract class vehicle {
 
+   
+    private static final double SPEED_FACTOR = 1.5;    
+    private static final double ACCEL_FACTOR = 16.0;     
+    private static final double BRAKE_FACTOR = 3.0;     
+
     private String name;
     private double maxSpeed;
     private double acceleration;
@@ -72,12 +77,12 @@ public abstract class vehicle {
 
     public void accelerate(double deltaTime) {
 
-        speed = speed + acceleration * deltaTime;
+        speed = speed + acceleration * ACCEL_FACTOR * deltaTime;
 
-        double currentMaxSpeed = maxSpeed;
+        double currentMaxSpeed = maxSpeed * SPEED_FACTOR;
 
         if (boostTime > 0) {
-            currentMaxSpeed = maxSpeed + boostAmount;
+            currentMaxSpeed = maxSpeed * SPEED_FACTOR + boostAmount;
         }
 
         if (speed > currentMaxSpeed) {
@@ -88,7 +93,7 @@ public abstract class vehicle {
 
     public void brake(double deltaTime) {
 
-        speed = speed - acceleration * 2 * deltaTime;
+        speed = speed - acceleration * ACCEL_FACTOR * BRAKE_FACTOR * deltaTime;
 
         if (speed < 0) {
             speed = 0;
@@ -102,7 +107,7 @@ public abstract class vehicle {
             return;
         }
 
-        double turnSpeed = handling * 10;
+        double turnSpeed = handling * 10 * SPEED_FACTOR;
 
         heading = heading +
                 direction * Math.toRadians(turnSpeed) * deltaTime;
@@ -121,8 +126,8 @@ public abstract class vehicle {
                 boostTime = 0;
                 boostAmount = 0;
 
-                if (speed > maxSpeed) {
-                    speed = maxSpeed;
+                if (speed > maxSpeed * SPEED_FACTOR) {
+                    speed = maxSpeed * SPEED_FACTOR;
                 }
             }
         }
@@ -146,13 +151,13 @@ public abstract class vehicle {
 
     public void applyBoost(double amount, double duration) {
 
-        boostAmount = amount;
+        boostAmount = amount * SPEED_FACTOR;
         boostTime = duration;
 
-        speed = speed + amount;
+        speed = speed + boostAmount;
 
-        if (speed > maxSpeed + boostAmount) {
-            speed = maxSpeed + boostAmount;
+        if (speed > maxSpeed * SPEED_FACTOR + boostAmount) {
+            speed = maxSpeed * SPEED_FACTOR + boostAmount;
         }
     }
 
@@ -175,7 +180,7 @@ public abstract class vehicle {
 
     protected void reduceSpeed(double amount) {
 
-        speed = speed - amount;
+        speed = speed - amount * SPEED_FACTOR;
 
         if (speed < 0) {
             speed = 0;
