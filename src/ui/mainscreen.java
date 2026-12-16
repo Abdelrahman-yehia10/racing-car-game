@@ -1,5 +1,8 @@
 package ui;
 
+import game.Player;
+import game.Race;
+import game.Settings;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
@@ -21,15 +24,19 @@ public class mainscreen extends Application {
 
     public static final double MENU_WIDTH = 900;
     public static final double MENU_HEIGHT = 620;
+
+    public static final String[] VEHICLE_TYPES = {Race.SPORTS_CAR, Race.TRUCK, Race.BIKE};
+
     private Stage stage;
-    private Runnable onPlay;    
-    
+    private Runnable onPlay;
+    private Settings lastSettings;     
+
     @Override
     public void start(Stage primaryStage) {
         this.stage = primaryStage;
         stage.setTitle("Top-Down Racing");
         stage.setResizable(false);
-        setOnPlay(() -> showScene(new selectionscreen(this).getScene()));   
+        setOnPlay(() -> showSelection());
         showMenu();
         stage.show();
     }
@@ -46,6 +53,34 @@ public class mainscreen extends Application {
 
     public Stage getStage() {
         return stage;
+    }
+
+    public void showSelection() {
+        selectionscreen selection = new selectionscreen(this);
+        selection.setOnStart(settings -> startRace(settings));
+        showScene(selection.getScene());
+    }
+
+    private void startRace(Settings settings) {
+        lastSettings = settings;
+        racescreen race = new racescreen(this, settings);
+        showScene(race.getScene());
+        race.begin();
+    }
+
+    public void showWinner(Race race) {
+        Player winner = race.getWinner();
+        if (winner == null) {
+            return;
+        }
+        new winnerscreen(this, winner.getName(), winner.getVehicle(),
+                winner.getFinishTime(), () -> restart()).show();
+    }
+
+    public void restart() {
+        if (lastSettings != null) {
+            startRace(lastSettings);
+        }
     }
 
     public void showMenu() {
