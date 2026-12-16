@@ -1,5 +1,7 @@
 package ui;
 
+import game.Race;
+import game.Settings;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -8,7 +10,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
-import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.GridPane;
@@ -17,20 +18,16 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import vechile.vehicle;
 
 
 public class selectionscreen {
 
     public interface startlistener {
-        void onStart(String vehicle1, String vehicle2, int laps);
+        void onStart(Settings settings);
     }
 
-    private static final String[] NAMES = {"Sports Car", "Truck", "Bike"};
     private static final String[] STAT_NAMES = {"Top speed", "Acceleration", "Handling"};
-   private static final double[][] STATS = {
-        {300, 200, 100},   
-        {200, 100, 60},    
-        {250, 150, 130}};   
     private static final int[] LAP_OPTIONS = {1, 3, 5};
 
     private static final String RED = "#e63946";
@@ -44,17 +41,19 @@ public class selectionscreen {
     private final ComboBox<String> player1Box = new ComboBox<>();
     private final ComboBox<String> player2Box = new ComboBox<>();
     private final ToggleGroup lapsGroup = new ToggleGroup();
-    private startlistener onStart;     
+    private final double[] maxStat = new double[3];   
+    private startlistener onStart;
 
     public selectionscreen(mainscreen app) {
         this.app = app;
+        computeMaxStats();
 
         Label title = label("CHOOSE YOUR VEHICLES", 36, true, Color.WHITE);
         title.setStyle("-fx-effect: dropshadow(gaussian, " + RED + ", 14, 0.5, 0, 0);");
 
         HBox cards = new HBox(30,
-                buildCard("PLAYER 1   ", Color.web("#ff5a67"), player1Box),
-                buildCard("PLAYER 2   ", Color.web("#4da3ff"), player2Box));
+                buildCard("PLAYER 1", Color.web("#ff5a67"), player1Box),
+                buildCard("PLAYER 2", Color.web("#4da3ff"), player2Box));
         cards.setAlignment(Pos.CENTER);
 
         HBox lapsRow = buildLapsRow();
@@ -80,30 +79,34 @@ public class selectionscreen {
     public void setOnStart(startlistener onStart) {
         this.onStart = onStart;
     }
+
+
     private void startRace() {
-        String vehicle1 = player1Box.getValue();
-        String vehicle2 = player2Box.getValue();
         int laps = (Integer) lapsGroup.getSelectedToggle().getUserData();
 
+        Settings settings = new Settings();
+        settings.setVehicle(1, player1Box.getValue());
+        settings.setVehicle(2, player2Box.getValue());
+        settings.setLapCount(laps);
+
+        if (!settings.isReady()) {
+            Alert warning = new Alert(Alert.AlertType.WARNING);
+            warning.initOwner(app.getStage());
+            warning.setHeaderText(null);
+            warning.setContentText("Both players must choose a vehicle and the number of laps.");
+            warning.showAndWait();
+            return;
+        }
+
         if (onStart != null) {
-            onStart.onStart(vehicle1, vehicle2, laps);
-        } else {
-            Alert info = new Alert(Alert.AlertType.INFORMATION);
-            info.initOwner(app.getStage());
-            info.setTitle("Start Race");
-            info.setHeaderText(null);
-            info.setContentText("The race screen is not connected yet.\n\n"
-                    + "Player 1: " + vehicle1 + "\n"
-                    + "Player 2: " + vehicle2 + "\n"
-                    + "Laps: " + laps);
-            info.showAndWait();
+            onStart.onStart(settings);
         }
     }
 
     private VBox buildCard(String titleText, Color accent, ComboBox<String> box) {
         Label title = label(titleText, 18, true, accent);
 
-        box.getItems().addAll(NAMES);
+        box.getItems().addAll(mainscreen.VEHICLE_TYPES);
         box.getSelectionModel().selectFirst();
         box.setPrefWidth(220);
 
@@ -125,11 +128,12 @@ public class selectionscreen {
         }
 
         Runnable refresh = () -> {
-            int index = box.getSelectionModel().getSelectedIndex();
-            vehicleName.setText(NAMES[index]);
+            String type = box.getValue();
+            double[] stats = statsOf(type);
+            vehicleName.setText(type);
             for (int i = 0; i < 3; i++) {
-                bars[i].setProgress(STATS[index][i] / maxStat(i));
-                values[i].setText(String.format("%.0f", STATS[index][i]));
+                bars[i].setProgress(stats[i] / maxStat[i]);
+                values[i].setText(String.format("%.0f", stats[i]));
             }
         };
         box.valueProperty().addListener((obs, oldValue, newValue) -> refresh.run());
@@ -157,7 +161,7 @@ public class selectionscreen {
             styleLapButton(b);
             b.selectedProperty().addListener((obs, was, selected) -> styleLapButton(b));
             if (laps == 3) {
-                b.setSelected(true);     
+                b.setSelected(true);
             }
             row.getChildren().add(b);
         }
@@ -181,12 +185,23 @@ public class selectionscreen {
         }
     }
 
-    private double maxStat(int column) {
-        double max = 1;
-        for (double[] row : STATS) {
-            max = Math.max(max, row[column]);
+    private double[] statsOf(String type) {
+        vehicle v = Race.createVehicle(type);
+        return new double[]{v.getMaxSpeed(), v.getAcceleration(), v.getHandling()};
+    }
+
+    private void computeMaxStats() {
+        for (String type : mainscreen.VEHICLE_TYPES) {
+            double[] stats = statsOf(type);
+            for (int i = 0; i < 3; i++) {
+                maxStat[i] = Math.max(maxStat[i], stats[i]);
+            }
         }
-        return max;
+        for (int i = 0; i < 3; i++) {
+            if (maxStat[i] <= 0) {
+                maxStat[i] = 1;
+            }
+        }
     }
 
     private Label label(String text, int size, boolean bold, Color color) {
