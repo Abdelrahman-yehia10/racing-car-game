@@ -29,7 +29,7 @@ import java.util.Map;
 /** Formula 1 style circuit in the black and white theme: asphalt with a racing line, gravel traps, tyre wall, start lights. */
 public class trackview extends Pane {
 
-    private static final boolean SHOW_CHECKPOINTS = true;
+    private static final boolean SHOW_CHECKPOINTS = false;
 
     private final Map<objectsintrack, Node> objectNodes = new LinkedHashMap<>();
 

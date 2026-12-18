@@ -87,7 +87,13 @@ public class hud extends HBox {
             lapLabel.setText("Lap " + Math.min(lap, totalLaps) + "/" + totalLaps);
             speedLabel.setText("Speed: " + Math.round(speed));
             statusLabel.setText(status);
-            statusLabel.setTextFill("BOOST!".equals(status) ? Color.GOLD : Color.CYAN);
+            if ("BOOST!".equals(status)) {
+                statusLabel.setTextFill(Color.GOLD);
+            } else if ("OBSTACLE!".equals(status)) {
+                statusLabel.setTextFill(Color.web("#ff5a67"));
+            } else {
+                statusLabel.setTextFill(Color.CYAN);
+            }
         }
     }
 }

@@ -21,6 +21,7 @@ public abstract class vehicle {
     private double heading;
     private double boostAmount;
     private double boostTime;
+    private double hitTime;         
     private double steeringLockTime;
 
 
@@ -39,6 +40,7 @@ public abstract class vehicle {
 
         boostAmount = 0;
         boostTime = 0;
+        hitTime = 0;
         steeringLockTime = 0;
     }
 
@@ -117,6 +119,10 @@ public abstract class vehicle {
 
     public void update(double deltaTime) {
 
+        if (hitTime > 0) {
+            hitTime = Math.max(0, hitTime - deltaTime);
+        }
+
         if (boostTime > 0) {
 
             boostTime = boostTime - deltaTime;
@@ -173,6 +179,14 @@ public abstract class vehicle {
         return steeringLockTime > 0;
     }
 
+    public void markHit() {
+        hitTime = 1.0;
+    }
+
+    public boolean isHit() {
+        return hitTime > 0;
+    }
+
     public boolean isBoosted() {
 
         return boostTime > 0;
@@ -210,6 +224,7 @@ public abstract class vehicle {
 
         boostAmount = 0;
         boostTime = 0;
+        hitTime = 0;
         steeringLockTime = 0;
     }
 
