@@ -70,7 +70,6 @@ public class track {
         boolean outside = x < BORDER || x > WIDTH - BORDER
                 || y < BORDER || y > HEIGHT - BORDER;
 
-        // the middle island is an oval (a rectangle with fully rounded ends)
         double radius = GRASS_HEIGHT / 2;
         double centerY = GRASS_Y + radius;
         double nearestX = Math.max(GRASS_X + radius, Math.min(x, GRASS_X + GRASS_WIDTH - radius));

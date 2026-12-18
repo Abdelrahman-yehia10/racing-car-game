@@ -182,6 +182,9 @@ public class racescreen {
     }
 
     private String status(vehicle v) {
+        if (v.isHit()) {
+            return "OBSTACLE!";
+        }
         if (v.isBoosted()) {
             return "BOOST!";
         }

@@ -11,5 +11,6 @@ public class obstacle extends objectsintrack {
     @Override
     public void applyEffect(vehicle v) {
         v.onCollision();
+        v.markHit();
     }
 }

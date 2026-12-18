@@ -17,13 +17,12 @@ import vechile.vehicle;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Draws the vehicle from above: a sports car, a truck with a trailer, or a motorbike with a rider. The front is on the right. */
 public class vehicleview extends Group {
 
     private static final Color DARK = Color.web("#12151c");
     private static final Color GLASS = Color.web("#bfefff");
 
-    private final List<Shape> mainParts = new ArrayList<>();   // parts whose outline shows boost / slipping
+    private final List<Shape> mainParts = new ArrayList<>();   
 
     public vehicleview(Color color, String vehicleName) {
         if ("Truck".equals(vehicleName)) {
@@ -51,8 +50,6 @@ public class vehicleview extends Group {
         }
     }
 
-    // ---------- sports car (60 x 28) ----------
-
     private void buildCar(Color color) {
         double w = 60, h = 28;
         for (double wx : new double[]{-w * 0.32, w * 0.2}) {
@@ -61,19 +58,17 @@ public class vehicleview extends Group {
         }
 
         add(main(rect(-w / 2, -h / 2, w, h, 18, shade(color))));
-        add(rect(-w / 2 + 4, -5, w * 0.8, 3, 0, Color.rgb(255, 255, 255, 0.8)));      // two racing stripes
+        add(rect(-w / 2 + 4, -5, w * 0.8, 3, 0, Color.rgb(255, 255, 255, 0.8)));      
         add(rect(-w / 2 + 4, 2, w * 0.8, 3, 0, Color.rgb(255, 255, 255, 0.8)));
 
-        add(poly(color.darker(), -w * 0.18, -h * 0.34, w * 0.1, -h * 0.34, w * 0.1, h * 0.34, -w * 0.18, h * 0.34));   // roof
-        add(poly(GLASS, w * 0.1, -h * 0.34, w * 0.26, -h * 0.24, w * 0.26, h * 0.24, w * 0.1, h * 0.34));            // windshield
-        add(poly(Color.web("#7fb6c9"), -w * 0.18, -h * 0.34, -w * 0.27, -h * 0.25, -w * 0.27, h * 0.25, -w * 0.18, h * 0.34)); // rear window
+        add(poly(color.darker(), -w * 0.18, -h * 0.34, w * 0.1, -h * 0.34, w * 0.1, h * 0.34, -w * 0.18, h * 0.34));   
+        add(poly(GLASS, w * 0.1, -h * 0.34, w * 0.26, -h * 0.24, w * 0.26, h * 0.24, w * 0.1, h * 0.34));            
+        add(poly(Color.web("#7fb6c9"), -w * 0.18, -h * 0.34, -w * 0.27, -h * 0.25, -w * 0.27, h * 0.25, -w * 0.18, h * 0.34)); 
 
-        add(rect(-w / 2 - 1, -h * 0.46, 5, h * 0.92, 2, DARK));                                   // spoiler
-        add(rect(w / 2 - 5, -h / 2 + 2, 5, 4, 1, Color.web("#fff3a0")));                          // headlights
+        add(rect(-w / 2 - 1, -h * 0.46, 5, h * 0.92, 2, DARK));                                  
+        add(rect(w / 2 - 5, -h / 2 + 2, 5, 4, 1, Color.web("#fff3a0")));                          
         add(rect(w / 2 - 5, h / 2 - 6, 5, 4, 1, Color.web("#fff3a0")));
     }
-
-    // ---------- truck: cab + trailer (78 x 34) ----------
 
     private void buildTruck(Color color) {
         double w = 78, h = 34;
@@ -82,7 +77,6 @@ public class vehicleview extends Group {
             add(rect(ax - 6, h / 2 - 4, 12, 5, 2, Color.web("#0b0d12")));
         }
 
-        // trailer: light box with ribs and a stripe in the player's color
         Rectangle trailer = rect(-w / 2, -h * 0.45, w - 28, h * 0.9, 4, shade(Color.web("#d7dbe2")));
         trailer.setStroke(DARK);
         trailer.setStrokeWidth(2);
@@ -91,23 +85,21 @@ public class vehicleview extends Group {
             add(line(x, -h * 0.45 + 2, x, h * 0.45 - 2, Color.rgb(0, 0, 0, 0.18), 1.5));
         }
         add(rect(-w / 2 + 3, -4, w - 34, 8, 2, color));
-        add(rect(w / 2 - 30, -5, 6, 10, 0, DARK));                                                // coupling
+        add(rect(w / 2 - 30, -5, 6, 10, 0, DARK));                                                
 
-        // cab
         add(main(rect(w / 2 - 26, -h * 0.42, 26, h * 0.84, 8, shade(color))));
-        add(rect(w / 2 - 24, -h * 0.34, 14, h * 0.68, 4, color.darker()));                       // roof
-        add(rect(w / 2 - 9, -h * 0.3, 6, h * 0.6, 3, GLASS));                                    // windshield
-        add(rect(w / 2 - 3, -h * 0.4, 3, 5, 1, Color.web("#fff3a0")));                           // headlights
+        add(rect(w / 2 - 24, -h * 0.34, 14, h * 0.68, 4, color.darker()));                      
+        add(rect(w / 2 - 9, -h * 0.3, 6, h * 0.6, 3, GLASS));                                    
+        add(rect(w / 2 - 3, -h * 0.4, 3, 5, 1, Color.web("#fff3a0")));                           
         add(rect(w / 2 - 3, h * 0.4 - 5, 3, 5, 1, Color.web("#fff3a0")));
     }
 
-    // ---------- bike: motorcycle with a rider (48 x 18) ----------
 
     private void buildBike(Color color) {
         double w = 48, h = 18;
-        add(rect(-w / 2, -2.5, 13, 5, 2.5, Color.web("#0b0d12")));                               // rear wheel
-        add(rect(w / 2 - 13, -2.5, 13, 5, 2.5, Color.web("#0b0d12")));                           // front wheel
-        add(rect(-15, -3.5, 12, 7, 3, DARK));                                                    // seat
+        add(rect(-w / 2, -2.5, 13, 5, 2.5, Color.web("#0b0d12")));                              
+        add(rect(w / 2 - 13, -2.5, 13, 5, 2.5, Color.web("#0b0d12")));                           
+        add(rect(-15, -3.5, 12, 7, 3, DARK));                                                    
 
         Ellipse tank = new Ellipse(7, 0, 9, 5.5);
         add(main(tank, shade(color)));
@@ -125,8 +117,6 @@ public class vehicleview extends Group {
 
         add(rect(w / 2 - 3, -2, 3, 4, 1, Color.web("#fff3a0")));                                 // headlight
     }
-
-    // ---------- small helpers ----------
 
     private void add(javafx.scene.Node n) {
         getChildren().add(n);
