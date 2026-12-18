@@ -26,7 +26,6 @@ import track.track;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Formula 1 style circuit in the black and white theme: asphalt with a racing line, gravel traps, tyre wall, start lights. */
 public class trackview extends Pane {
 
     private static final boolean SHOW_CHECKPOINTS = false;
@@ -41,24 +40,21 @@ public class trackview extends Pane {
         setPrefSize(w, h);
         setMaxSize(w, h);
 
-        // night background (the same dark gradient as the menus)
         getChildren().add(new Rectangle(w, h, gradient(false, "#12151c", "#262c3a")));
 
-        // asphalt road with a soft shadow
         Rectangle road = new Rectangle(b, b, w - 2 * b, h - 2 * b);
         road.setFill(gradient(false, "#4a4f5a", "#2e323b"));
         road.setEffect(new DropShadow(20, Color.rgb(0, 0, 0, 0.7)));
         getChildren().add(road);
-        for (double x = b + 20; x < w - b; x += 45) {                 // faint texture lines
+        for (double x = b + 20; x < w - b; x += 45) {                 
             Line line = new Line(x, b + 10, x + 15, h - b - 10);
             line.setStroke(Color.rgb(255, 255, 255, 0.03));
             line.setStrokeWidth(2);
             getChildren().add(line);
         }
 
-        // highway markings: solid white edge lines and dashed lines between three lanes
-        double ox2 = w - b, oy2 = h - b;                          // outer edge of the road
-        double ix1 = gx, iy1 = gy, ix2 = gx + gw, iy2 = gy + gh;  // inner edge (the island)
+        double ox2 = w - b, oy2 = h - b;                         
+        double ix1 = gx, iy1 = gy, ix2 = gx + gw, iy2 = gy + gh;  
         for (double f : new double[]{0.07, 0.93}) {
             getChildren().add(laneLine(b, oy2, ox2, ix1, iy1, ix2, iy2, f, false));
         }
@@ -68,8 +64,7 @@ public class trackview extends Pane {
 
         addCurb(b, b, w - 2 * b, h - 2 * b, 0);
 
-        // the middle island: gravel trap along the curb, dark infield in the middle
-        Rectangle island = rounded(new Rectangle(gx, gy, gw, gh), gh);       // oval island (full round ends)
+        Rectangle island = rounded(new Rectangle(gx, gy, gw, gh), gh);      
         island.setFill(gradient(true, "#171a22", "#272d3b"));
         getChildren().add(island);
 
@@ -124,9 +119,7 @@ public class trackview extends Pane {
         }
     }
 
-    // ---------- drawing parts ----------
 
-    /** Black and white curb: a solid black band with white dashes on top. */
     private void addCurb(double x, double y, double w, double h, double arc) {
         Rectangle black = outline(rounded(new Rectangle(x, y, w, h), arc), Color.web("#0a0b0e"), 9);
         Rectangle white = outline(rounded(new Rectangle(x, y, w, h), arc), Color.WHITE, 9);
@@ -134,10 +127,6 @@ public class trackview extends Pane {
         getChildren().addAll(black, white);
     }
 
-    /**
-     * A line that runs around the whole road, a fraction f of the way from the outer edge
-     * (f = 0) to the island (f = 1). Dashed = lane divider, solid = edge line.
-     */
     private Rectangle laneLine(double b, double oy2, double ox2, double ix1, double iy1,
                                double ix2, double iy2, double f, boolean dashed) {
         double x1 = b + f * (ix1 - b);
@@ -152,7 +141,6 @@ public class trackview extends Pane {
         return line;
     }
 
-    /** Tyre barrier along the outer edge of the screen: black tyres with white and gray bands. */
     private void addTyreWall(double w, double h) {
         for (double x = 10; x < w; x += 20) {
             addTyre(x, 10);
@@ -171,7 +159,6 @@ public class trackview extends Pane {
                 new Circle(x, y, 2.5, Color.web("#0a0b0e")));
     }
 
-    /** Start gantry with five red lights next to the start line. */
     private void addStartLights() {
         double x = track.START_X + track.START_WIDTH + 8;
         Rectangle bar = new Rectangle(x, track.START_Y, 12, track.START_HEIGHT);
@@ -236,7 +223,7 @@ public class trackview extends Pane {
             return new Group(pad, arrows);
         }
 
-        if (o instanceof obstacle) {                                   // red crate with a white X
+        if (o instanceof obstacle) {                                   
             pad.setFill(Color.web("#e63946"));
             pad.setStroke(Color.WHITE);
             pad.setArcWidth(6);
@@ -252,14 +239,12 @@ public class trackview extends Pane {
         return pad;
     }
 
-    // ---------- helpers ----------
 
     private static LinearGradient gradient(boolean diagonal, String from, String to) {
         return new LinearGradient(0, 0, diagonal ? 1 : 0, 1, true, CycleMethod.NO_CYCLE,
                 new Stop(0, Color.web(from)), new Stop(1, Color.web(to)));
     }
 
-    /** Rounds the corners of a rectangle (arc = diameter of the corner circle). */
     private static Rectangle rounded(Rectangle r, double arc) {
         r.setArcWidth(arc);
         r.setArcHeight(arc);
