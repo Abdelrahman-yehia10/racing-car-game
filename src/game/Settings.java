@@ -1,10 +1,6 @@
 
 package game;
 
-/**
- *
- * @author hp
- */
 public class Settings {
 
     private Race race;

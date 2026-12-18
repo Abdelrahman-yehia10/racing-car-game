@@ -1,9 +1,5 @@
 package game;
 
-/**
- *
- * @author hp
- */
 public class Lap {
 
     private int count;

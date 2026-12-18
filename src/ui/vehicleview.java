@@ -104,18 +104,18 @@ public class vehicleview extends Group {
         Ellipse tank = new Ellipse(7, 0, 9, 5.5);
         add(main(tank, shade(color)));
 
-        add(rect(w / 2 - 14, -h / 2, 3, h, 1.5, DARK));                                          // handlebar
-        add(line(0, -5, w / 2 - 13, -8, Color.web("#2b2f3a"), 3));                               // arms
+        add(rect(w / 2 - 14, -h / 2, 3, h, 1.5, DARK));                                  
+        add(line(0, -5, w / 2 - 13, -8, Color.web("#2b2f3a"), 3));                              
         add(line(0, 5, w / 2 - 13, 8, Color.web("#2b2f3a"), 3));
 
-        Ellipse body = new Ellipse(-2, 0, 7, 7.5);                                               // rider's back
+        Ellipse body = new Ellipse(-2, 0, 7, 7.5);                                               
         add(main(body, shade(color.darker())));
         Circle helmet = new Circle(0, 0, 4.8, Color.WHITE);
         helmet.setStroke(DARK);
         helmet.setStrokeWidth(1.5);
         add(helmet);
 
-        add(rect(w / 2 - 3, -2, 3, 4, 1, Color.web("#fff3a0")));                                 // headlight
+        add(rect(w / 2 - 3, -2, 3, 4, 1, Color.web("#fff3a0")));                                
     }
 
     private void add(javafx.scene.Node n) {
